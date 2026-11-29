@@ -239,7 +239,7 @@ Implemented and verified by `trust-gateway` properties:
 - `direct-shm-live-apply`: raw WAL frames plus direct `-shm` wal-index update; a long-lived reader sees applied frames without reopening.
 - `restart-recovery`: Raft log store and applied marker survive node restart; committed data still readable.
 - `wal-reset-propagation`: WAL header reset after checkpoint is shipped as a Raft batch; follower salt matches leader and sees post-reset write.
-- `tla-quint-verification`: Quint port of the bounded TLA+ model; exhaustive verification agrees with TLC on 399,906 distinct states.
+- `quint-*`: 11 properties, one per Quint invariant; exhaustive verification agrees with TLC on 399,906 distinct states.
 
 ## TLA+ and Quint state verification
 
@@ -247,7 +247,7 @@ Bounded TLA+ model in [ShardSQLite.tla](/home/peacewalker/.t3/projects/shardsqli
 
 Invariants: type bounds, applied never exceeds commit, store covers commit, shm matches applied, pending only on leader, at most one leader, committed entries have quorum, WAL generation matches applied reset count, WAL base matches last applied reset, WAL image matches log prefix, snapshot safe.
 
-`spec/ShardSQLite.qnt` ports the same constants, state variables, `Next` actions, and invariants into Quint. `init` and `step` use Quint's `nondet` and `any` instead of TLA+ existential quantification; each action assigns every variable, including unchanged ones. The check script typechecks the port and calls `quint verify --backend tlc`, which compiles the Quint spec to TLA+ and checks all invariants exhaustively.
+`spec/ShardSQLite.qnt` ports the same constants, state variables, `Next` actions, and invariants into Quint. `init` and `step` use Quint's `nondet` and `any` instead of TLA+ existential quantification; each action assigns every variable, including unchanged ones. Each `properties/quint-<invariant>/check` typechecks the port and calls `quint verify --backend tlc` with that invariant alone, so one property can be rerun without checking the others.
 
 Resolved decision:
 

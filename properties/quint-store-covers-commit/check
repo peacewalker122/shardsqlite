@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+set -eu
+cd "$(dirname "$0")/../.."
+QUINT="${QUINT:-quint}"
+"$QUINT" typecheck spec/ShardSQLite.qnt
+exec "$QUINT" verify spec/ShardSQLite.qnt --backend tlc --max-steps=33 --invariants store_covers_commit
