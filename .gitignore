@@ -2,3 +2,4 @@ var/
 *.db
 *.db-wal
 *.db-shm
+_apalache-out/
